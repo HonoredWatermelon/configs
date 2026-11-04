@@ -1,1 +1,1 @@
-Configuration files
+Configuration files for CLI tools.
