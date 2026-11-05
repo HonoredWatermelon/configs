@@ -4,3 +4,7 @@ theme = "my_theme"
 # Gutter size
 [editor.gutters.line-numbers]
 min-width = 1
+
+# Enable wrap
+[editor.soft-wrap]
+enable = true
