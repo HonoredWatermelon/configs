@@ -9,6 +9,7 @@ alias ls="eza --color=always"
 alias rg="rg --color=always"
 alias fd="fd --color=always"
 alias rs="source ~/.bashrc"
+alias cc="clang"
 alias cl="clear"
 alias nv="nvim"
 
