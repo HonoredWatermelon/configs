@@ -1,5 +1,6 @@
 return
 {
+	-- Theme
 	{
 		"catppuccin/nvim",
 		config = function()
@@ -8,17 +9,25 @@ return
 		end,
 	},
 
+	-- Statusline
 	{
 		"nvim-lualine/lualine.nvim",
-		dependencies = { "nvim-tree/nvim-web-devicons" }
 	},
 
+	-- Fuzzy finder
+	{
+		"nvim-telescope/telescope.nvim",
+		dependencies = { "nvim-lua/plenary.nvim" }
+	},
+
+	-- Auto pairs
 	{
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",
 		config = true
 	},
 
+	-- Base16 themes
 	{
 		"rrethy/base16-nvim",
 		priority = 1000,
