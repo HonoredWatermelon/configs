@@ -23,5 +23,6 @@ require("lazy").setup({
 	spec = {
 		{ import = "main.plugins" },
 	},
-	change_detection = { notify = false }
+	change_detection = { notify = false },
+	git = { timeout = 1000 },
 })
