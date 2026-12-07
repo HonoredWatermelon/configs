@@ -1,54 +1,42 @@
+-- Disable built-in
+vim.opt.showmode = false
+
+-- Color strip
+local col = { fg = "cdd6f4", bg = "none" }
+
+-- Theme table
+local theme = {}
+
+-- Write theme to table
+for _, mode in ipairs({
+	"normal",
+	"insert",
+	"visual",
+	"replace",
+	"command",
+	"terminal"
+}) do theme[mode] = {
+	a = col, b = col, c = col,
+	x = col, y = col, z = col
+} end
+
+-- Inactive section
+theme.inactive = { a = col, b = col, c = col}
+
+-- Begin
 require("lualine").setup {
 	options = {
 		icons_enabled = false,
-		theme = "base16",
-		component_separators = { left = "", right = ""},
-		section_separators = { left = "", right = ""},
-		disabled_filetypes = {
-			statusline = {},
-			winbar = {},
-		},
-		ignore_focus = {},
-		always_divide_middle = true,
-		always_show_tabline = true,
-		globalstatus = false,
-		refresh = {
-			statusline = 1000,
-			tabline = 1000,
-			winbar = 1000,
-			refresh_time = 16,
-			events = {
-				"WinEnter",
-				"BufEnter",
-				"BufWritePost",
-				"SessionLoadPost",
-				"FileChangedShellPost",
-				"VimResized",
-				"Filetype",
-				"CursorMoved",
-				"CursorMovedI",
-				"ModeChanged",
-			},
-		}
+		theme = theme,
+		component_separators = "";
+		section_separators = "";
 	},
 	sections = {
 		lualine_a = {"mode"},
 		lualine_b = {},
 		lualine_c = {},
 		lualine_x = {},
-		lualine_y = {"filetype"},
-		lualine_z = {"filename"}
+		lualine_y = {"filename"},
+		lualine_z = {"location"}
 	},
-	inactive_sections = {
-		lualine_a = {},
-		lualine_b = {},
-		lualine_c = {},
-		lualine_x = {},
-		lualine_y = {},
-		lualine_z = {}
-	},
-	tabline = {},
-	winbar = {},
-	inactive_winbar = {},
-	extensions = {}
 }

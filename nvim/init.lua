@@ -9,4 +9,4 @@ require("main.lazy")
 require("main.lazybinds")
 
 -- Statusline
-require("main.baseline")
+require("main.lualine")

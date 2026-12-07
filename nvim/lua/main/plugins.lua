@@ -10,7 +10,7 @@ return
 	},
 	-- Statusline
 	{
-		"fionn/baseline",
+		"nvim-lualine/lualine.nvim",
 	},
 	-- Parser
 	{
@@ -37,7 +37,7 @@ return
 	-- File tree
 	{
 		"stevearc/oil.nvim",
-		opts = {}
+		opts = { view_options = { show_hidden = true } }
 	},
 	-- Commandline
 	{
@@ -67,4 +67,22 @@ return
 		event = "InsertEnter",
 		config = true
 	},
+	-- Dashboard
+	{
+		"goolord/alpha-nvim",
+		config = function()
+			local alpha = require("alpha")
+			local dashboard = require("alpha.themes.dashboard")
+			--Header
+			dashboard.section.header.val = { "Neovim ^_^" }
+			-- Buttons
+			dashboard.section.buttons.val = {
+				dashboard.button("n", "🆕  New File", ":ene <BAR> startinsert <CR>"),
+				dashboard.button("o", "📂  Open File", ":Telescope find_files<CR>"),
+				dashboard.button("r", "🕒  Recents", ":Telescope oldfiles<CR>"),
+				dashboard.button("q", "🚪  Quit", ":qa<CR>"),
+			}
+			alpha.setup(dashboard.opts)
+		end,
+	}
 }
