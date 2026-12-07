@@ -74,13 +74,15 @@ return
 			local alpha = require("alpha")
 			local dashboard = require("alpha.themes.dashboard")
 			--Header
-			dashboard.section.header.val = { "Neovim ^_^" }
+			local v = vim.version()
+			local versionStr = string.format("%d.%d", v.major, v.minor)
+			dashboard.section.header.val = { "Neovim " .. versionStr .. " ^_^" }
 			-- Buttons
 			dashboard.section.buttons.val = {
-				dashboard.button("n", "🆕  New File", ":ene <BAR> startinsert <CR>"),
-				dashboard.button("o", "📂  Open File", ":Telescope find_files<CR>"),
-				dashboard.button("r", "🕒  Recents", ":Telescope oldfiles<CR>"),
-				dashboard.button("q", "🚪  Quit", ":qa<CR>"),
+				dashboard.button("n", "📄 New File", ":enew<CR>"),
+				dashboard.button("o", "📁 Open File", ":Telescope find_files<CR>"),
+				dashboard.button("r", "🎬 Recents", ":Telescope oldfiles<CR>"),
+				dashboard.button("q", "🚪 Quit", ":qa<CR>"),
 			}
 			alpha.setup(dashboard.opts)
 		end,
