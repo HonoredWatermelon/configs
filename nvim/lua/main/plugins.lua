@@ -86,5 +86,16 @@ return
 			}
 			alpha.setup(dashboard.opts)
 		end,
+	},
+	-- Comments
+	{
+		"numtostr/comment.nvim", opts = {}
+	},
+	-- Animations
+	{
+	  "josstei/whisk.nvim",
+	  init = function()
+		  vim.g.whisk_auto_setup = 0 end,
+	  opts = {},
 	}
 }
