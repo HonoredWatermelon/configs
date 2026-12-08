@@ -1,2 +1,11 @@
+# Name
 inherits = "catppuccin_mocha"
+
+# Disable background
 "ui.background" = {}
+
+# Disable bg from CMD
+"ui.popup" = {}
+
+# Disable bg from menu
+"ui.menu" = {}

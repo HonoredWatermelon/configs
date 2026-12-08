@@ -8,3 +8,8 @@ min-width = 1
 # Enable wrap
 [editor.soft-wrap]
 enable = true
+
+# AutoCompletion
+[editor]
+completion-trigger-len = 2
+auto-completion = true
