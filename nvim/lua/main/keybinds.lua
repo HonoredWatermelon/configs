@@ -3,7 +3,7 @@ vim.g.mapleader = " "
 local mp = vim.keymap.set
 
 -- Clear search highlight
-mp("n", "<leader>cl", ":nohlsearch<CR>")
+mp("n", "<leader>cl", ":nohlsearch<CR>", {desc = "Clear search hl"})
 
 -- Netrw
-mp("n", "<leader>cd", ":Ex<CR>")
+mp("n", "<leader>cd", ":Ex<CR>", {desc = "Open netrw"})

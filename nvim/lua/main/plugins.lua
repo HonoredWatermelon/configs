@@ -49,10 +49,11 @@ return
 			-- Commandline settings
 			cmdline = {
 				format = {
-					cmdline = { icon = ">", title = " CMD " },
+					cmdline = { icon = "%", title = " CMD " },
 					search_down = { icon = "?" },
-					search_up = { icon = "?" },
-					lua = { icon = ">" },
+					search_up = { icon = "?^" },
+					help = { icon = "&" },
+					lua = { icon = "@" },
 				},
 			},
 			-- Size
@@ -75,13 +76,12 @@ return
 			local dashboard = require("alpha.themes.dashboard")
 			--Header
 			local v = vim.version()
-			local versionStr = string.format("%d.%d", v.major, v.minor)
-			dashboard.section.header.val = { "Neovim " .. versionStr .. " ^_^" }
+			local vStr = string.format("%d.%d", v.major, v.minor)
+			dashboard.section.header.val = { "Neovim " .. vStr .. " :)" }
 			-- Buttons
 			dashboard.section.buttons.val = {
-				dashboard.button("n", "📄 New File", ":enew<CR>"),
-				dashboard.button("o", "📁 Open File", ":Telescope find_files<CR>"),
-				dashboard.button("r", "🎬 Recents", ":Telescope oldfiles<CR>"),
+				dashboard.button("n", "📄 New", ":enew<CR>"),
+				dashboard.button("f", "🔍 Find", ":Oil<CR>"),
 				dashboard.button("q", "🚪 Quit", ":qa<CR>"),
 			}
 			alpha.setup(dashboard.opts)
@@ -93,9 +93,31 @@ return
 	},
 	-- Animations
 	{
-	  "josstei/whisk.nvim",
-	  init = function()
-		  vim.g.whisk_auto_setup = 0 end,
-	  opts = {},
-	}
+		"josstei/whisk.nvim",
+		init = function()
+			vim.g.whisk_auto_setup = 0 end,
+			opts = {},
+		},
+		-- Key handler
+		{
+			"folke/which-key.nvim",
+			opts = {
+				icons = {
+					mappings = false,
+					keys = {
+						Up = "Up ",
+						Down = "Down ",
+						Left = "Left ",
+						Right = "Right ",
+						C = "C-",
+						M = "M-",
+						D = "D-",
+						CR = "Enter ",
+						Esc = "Esc ",
+						Space = "Space ",
+						Tab = "Tab ",
+					},
+				},
+			},
+		},
 }
