@@ -1,6 +1,9 @@
 -- Disable built-in
 vim.opt.showmode = false
 
+-- Transparency
+vim.api.nvim_set_hl(0, "StatusLine", {bg = "none"})
+
 -- Color strip
 local col = { fg = "cdd6f4", bg = "none" }
 
